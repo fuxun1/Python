@@ -1,0 +1,186 @@
+input函数获取的用户输入是字符串类型（str）,需要根据目的进行对应类型强制转换，eg:
+num=int(input("请输入一个正整数：")),这里使用int()进行强制类型转换并且使用num接收
+
+python内置方法isalpha，返回值类型为bool型，返回True代表是字符，
+返回类型为False代表不是或者不全是
+
+python调用方法格式：操作对象.方法
+
+print是自带换行功能，如果不需要换行，可在输出内容后面＋end=''
+eg：print("hello",end='')
+    print(" world")
+输出内容：hello world
+
+创建空列表：list=[];
+往空列表中加元素：list.append();
+
+开方： import math（导包）+math.sqrt()（调用）
+
+C中的else if在python中等价于elif,并且严格通过缩进判断语句归属
+
+生成随机数：
+a.导包：import random
+b.写语句(以生成一个1~10的随机数为例):
+    num=random.randint(1,10);
+
+range语句：
+range(num)  #获取一个从0到num-1的随机数
+range(2,5)  #从2到4
+range(num1,num2,step)   #step为步长，默认为1,
+range(2,8,2)    #2,4,6
+
+continue:中断本次循环进入下次循环
+break:直接结束循环
+
+函数语法：
+def 函数名(传入参数):
+    函数体
+    return 返回值
+没有返回值的函数，其实是默认的返回None这个字面量，也就是返回空的意思
+
+函数语法(含说明文档)：
+def func(x,y):
+    """
+    函数说明
+    :param x: 形参x的说明
+    :param y: 形参y的说明
+    :return: 返回值的说明
+    """
+
+    函数体
+    return 返回值
+这样，在调用函数时，通过鼠标悬停，可查看函数的说明文档
+注：param是parameter(参数)的缩写
+
+global关键字：在函数内部声明全局变量
+
+python中的5类数据容器：列表(list),元组(tuple),字典(dict),集合(set),字符串(str)
+list:
+语法：list=['a','b',2,True]
+还可以嵌套：list=[ ['a','b'] , ['c','d'] ]
+列表索引和数字类似，从0开始，如果是嵌套列表，list[i][j]表示i号位置元素的j号位置元素
+查询某元素的下标：   num=列表.index(元素)    #index英文含义为书籍或文章的目录索引
+在指定位置插入元素:  列表.insert(下标,元素)
+将指定元素追加到列表尾部:   列表.append(元素)
+注：append这个名字来源于拉丁语appendere，意为“附加”或“附加到某物后面”
+追加一批元素： 列表.extend(数据容器)
+删除指定位置元素:
+    语法1：del 列表[下标]  #仅删除
+    语法2：列表.pop(下标)    #不光删除，还有返回值，可以用变量接收删除的元素(类比出栈pop操作)
+    pop()默认删除最后一个元素，等价于pop(-1)
+删除指定内容元素：
+    列表.remove(元素)   #只删一个，即第一个匹配项
+清空列表：   列表.clear( )
+统计某元素在列表中的数量：   列表.count(元素)
+统计列表总共有多少元素：    len(列表)
+注：修改指定位置元素直接赋值即可，如果使用的是负索引，那么-1是最后一个元素，-2是倒数第二个元素...
+修改多个元素：切片法
+eg:修改1~3位置元素：   list[1:4]=[1,2,3]   #将1~3位置元素分别修改为1,2,3
+
+tuple:
+元组其实可以看成是一种特殊的列表，即内容不可被修改
+定义元组：
+    (元素1,元素2,元素3,...)
+定义元组并用变量表示:
+    变量名=(元素1,元素2,元素3,...)
+定义空元组：
+    变量名=(   )
+    变量名=tuple(  )
+注意：如果元组只有一个元素，那么要带一个逗号，tuple=('hello',)
+不能修改，但是index查位置,count统计个数,len计算长度...这些用法还能用，和列表用法一致
+元组不可修改，但当元组内嵌列表时，可以对列表中元素修改
+
+str:
+字符串也是数据容器，每个字符都有下标(空格也算)，可以通过下标索引取出字符
+字符串不可修改
+操作：
+str.index('字符1')    #查询字符1的位置
+str.replace(old, new, count)
+    old：要被替换的子字符串。
+    new：用来替换的子字符串。
+    count（可选）：指定替换的次数。如果省略或设置为-1，则会替换所有匹配的子字符串。
+    注：不是修改，而是得到一个新的字符串
+str.split(separator, maxsplit)
+    separator（可选）：指定分隔符，默认为空格。字符串将按照这个分隔符进行分割。
+    maxsplit（可选）：指定分割次数。它限定了分割的最大次数，默认情况下，split()会尽可能多地
+    进行分割。如果指定了maxsplit，它最多会分割maxsplit次，剩下的部分会作为最后一个元素保留。
+    示例：text = "apple orange banana"
+         result = text.split()
+         print(result)  # 输出: ['apple', 'orange', 'banana']
+         注：split方法输出的是一个列表，每个元素是原字符串按分隔符分割后得到的子字符串
+字符串的规整操作：
+    str.strip([chars])
+    chars（可选）：指定要去除的字符集。如果省略，则默认去除空白字符（包括空格、制表符、换行符等）
+    如果提供了chars，则会去除字符串两端的所有字符，直到遇到不在chars中的字符为止。
+    示例：text = "   Hello, World!   "
+         result = text.strip()
+         print(result)  #输出: "Hello, World!"
+         text = "xxxyyyabcxxx"
+         result = text.strip("xy")
+         print(result)  #输出: "abc"
+    lstrip()：只去除左边（前端）的空白字符或指定字符。
+    rstrip()：只去除右边（后端）的空白字符或指定字符。
+    “strip”意为剥离、去除或削减
+count和len同样适用于字符串，whlie和for循环同样也适用
+
+list、tuple、str统称为数据容器-序列
+序列常用操作：切片
+语法：序列[start:end:step]
+     start：切片的起始位置（包含该位置），如果省略,则默认为0（从序列的开始处开始）
+     end：切片的结束位置（不包含该位置），如果省略,则默认为序列的结尾（直到最后）
+     step：步长，表示从起始位置到结束位置的间隔
+
+set:
+集合与list、tuple、str最大的区别就是集合元素不得重复并且内容无序
+基本语法：
+    set={元素1,元素2,...}
+    空集合：set={}
+    集合会自动去重，即返回值会自动去重，定义的时候如果有重复元素不会报错
+    集合不支持下标索引访问，允许修改
+常用操作：
+set.add(元素) #添加元素，因为集合无序，故不用考虑位置
+set.remove(元素)  #移除指定元素
+set.pop()   #从集合中随机取出一个元素
+set.clear() #清空集合
+A.difference(B)
+返回一个新的集合，包含属于A但不属于B的元素。
+也可以使用运算符-来实现：A-B
+A.difference_update(B)
+    A会被原地修改。
+    B可以是集合、列表、元组等可迭代对象。
+difference和difference_update功能其实一样，都是得到A和B的差集，但是前者是返回一个新集合，
+后者是将A更新为A-B
+A.union(B)
+返回一个新集合，包含A和B的所有元素。
+注意：union()不会修改原集合。
+
+dict:
+生活中的字典：[字]：含义
+python中的字典：key:value
+字典是一个个键值对，基本语法：
+定义字典字面量:{key:value,key:value,key:value,...}
+定义字典变量：dict={key:value,key:value,key:value,...}
+空字典：my_dict={} / my_dict=dict()
+字典同集合一样，不支持下标索引，不支持元素重复
+字典通过key的值来取得对应的value,语法：my_dict[key]
+eg: my_dict={"小明":99,"小王":88}
+print(f"小明的成绩是{my_dict['小明']"})
+字典的key和value可以为任意数据类型，但是key不能为字典
+字典可以嵌套，字典的一个元素是指的一个键值对
+字典的添加或者更新直接赋值即可
+my_dict.pop(key)    #取出对应的value
+my_dict.clear() #清空字典
+字典.keys()   #(重要)获取字典的所有key,可用于for循环遍历字典
+len(字典) #计算字典内的元素数量
+
+不同数据容器的适用场景：
+list:一批数据，可修改可重复
+tuple:一批数据，不可修改但可重复
+str:一批字符串的存储场景
+set:一批数据去重
+dict:一批数据，可用key检索value
+
+数据容器通用操作：
+max(容器) / min(容器)   #统计最大/最小元素
+数据容器间也支持强制类型转换(不能转成字典，但字典可以转成其他，转list、tuple、set会丢失value)
+转str不会
